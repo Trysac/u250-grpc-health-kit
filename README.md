@@ -15,8 +15,10 @@
 
 ## Installation
 
+Not published to PyPI yet. Install it from GitHub:
+
 ```bash
-pip install trysac-grpc-health-kit
+pip install "git+https://github.com/Trysac/u250-grpc-health-kit"
 ```
 
 Import name is `grpc_health_kit`. Python 3.10 or newer. No runtime dependencies.
