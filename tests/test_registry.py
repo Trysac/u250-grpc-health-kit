@@ -130,11 +130,12 @@ def test_watcher_wait_timeout():
     registry = HealthRegistry()
     watcher = registry.watch("svc")
     watcher.poll()  # consume initial
-    start = time.monotonic()
+    start = time.perf_counter()
     result = watcher.wait(0.1)
-    elapsed = time.monotonic() - start
+    elapsed = time.perf_counter() - start
     assert result is None
-    assert elapsed >= 0.1 and elapsed < 0.5
+    # Windows timers tick at about 15.6 ms, so allow one tick of early wake-up.
+    assert 0.08 <= elapsed < 0.5
     watcher.close()
 
 
